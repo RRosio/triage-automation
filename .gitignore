@@ -1,0 +1,46 @@
+# python
+.cache
+.pytest_cache
+__pycache__
+.ipynb_checkpoints
+venv/
+
+build
+dist
+
+MANIFEST
+
+# misc
+*~
+*.bak
+*.map
+*.swp
+.DS_Store
+.log/
+\#*#
+.#*
+
+*.swp
+*.map
+
+# jetbrains IDE stuff
+*.iml
+.idea/
+
+# ms IDE stuff
+*.code-workspace
+.history
+.vscode/*
+!.vscode/extension.json
+
+# untitled (default name) files
+Untitled*.ipynb
+untitled*.md
+untitled*.py
+untitled*.txt
+
+# pixi environments
+.pixi
+
+# temporary files, useful for testing
+tmp
