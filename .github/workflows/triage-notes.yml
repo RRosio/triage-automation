@@ -15,7 +15,8 @@ on:
         required: false
         default: "today"
         type: "string"
-
+  schedule:
+    - cron: "45 16 * * 2"
   issue_comment:
     types:
       - "created"
@@ -27,6 +28,7 @@ on:
 permissions:
   contents: "write"
   pull-requests: "write"
+  issues: "write"
 
 
 jobs:
@@ -39,7 +41,7 @@ jobs:
       template_path: "meetings/triage_TEMPLATE.md"
       # Repository path
       output_path: "meetings/archive/%Y%m%d-triage_agenda_and_minutes.md"
-      hackmd_team: "jupyter-triage-team"
+      hackmd_team: "automation-testing"
       branch_name: "%Y-%m-%d-meeting-notes"
       force_push: true
       pr_title: "Add Triage meeting notes %Y-%m-%d"
@@ -55,6 +57,8 @@ jobs:
       HACKMD_TOKEN: "${{ secrets.HACKMD_TOKEN }}"
 
   triage-analysis:
+    permissions:
+      actions: "write"
     name: "Triage Analysis by Agent"
     needs: create
     if: ${{ github.event_name == 'workflow_dispatch' }}
@@ -62,7 +66,8 @@ jobs:
     steps:
       - name: Dispatch triage assistant workflow
         run: |
-          gh aw run triage-assist \
+          gh workflow run triage-assist.lock.yml \
+            -R "${{ github.repository }}" \
             -f pr_number="${{ needs.create.outputs.pr_number }}"
         env:
           GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
@@ -85,6 +90,6 @@ jobs:
     uses: ./.github/workflows/_sync-meeting-notes.yml
     with:
       pr_number: "${{ github.event.issue.number }}"
-      hackmd_team: "jupyter-triage-team"
+      hackmd_team: "automation-testing"
     secrets:
       HACKMD_TOKEN: "${{ secrets.HACKMD_TOKEN }}"
